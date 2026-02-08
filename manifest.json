@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Hotstar Movie Ratings",
+  "version": "1.0.0",
+  "description": "Display movie ratings directly on Hotstar movie posters",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.hotstar.com/*",
+    "https://www.omdbapi.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.hotstar.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

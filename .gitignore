@@ -1,0 +1,17 @@
+# Extension files
+*.crx
+*.pem
+.DS_Store
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sensitive files - API keys, secrets, etc.
+keys
+*.key
+*.secret
+.env
+.env.local

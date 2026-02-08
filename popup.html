@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JioHotstar IMDb Extension</title>
+    <style>
+        :root {
+            /* Hotstar / JioCinema Palette */
+            --bg-deep: #0f1014;
+            --bg-surface: #191b26;
+            --primary-gradient: linear-gradient(90deg, #007AFF 0%, #A364FF 100%);
+            --text-main: #ffffff;
+            --text-sub: #8f9aa3;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --input-bg: rgba(0, 0, 0, 0.3);
+            --glow: 0 0 20px rgba(0, 122, 255, 0.15);
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --success-color: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            width: 340px;
+            padding: 24px;
+            /* Subtle radial gradient to give depth like a TV screen */
+            background-image: radial-gradient(circle at top right, #1e2338 0%, #0f1014 60%);
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Header with Gradient Text */
+        .header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(90deg, #fff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            line-height: 18px;
+            font-size: 12px;
+            color: var(--text-sub);
+            margin: 0;
+        }
+
+        /* Input Label */
+        .input-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+
+        /* The "Tech" Input Field */
+        .input-container {
+            position: relative;
+            background: var(--input-bg);
+            border-radius: 12px;
+            padding: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Gradient Border Hack */
+        .input-container::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            padding: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .input-container:focus-within {
+            box-shadow: var(--glow);
+        }
+        
+        .input-container:focus-within::before {
+            background: var(--primary-gradient);
+        }
+
+        input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 16px;
+            font-size: 14px;
+            font-family: 'SF Mono', 'Roboto Mono', monospace;
+            outline: none;
+            position: relative;
+            z-index: 2;
+            box-sizing: border-box;
+        }
+
+        input::placeholder {
+            color: #4b5563;
+        }
+
+        .label-badge {
+            position: absolute;
+            right: 12px;
+            top: 14px;
+            font-size: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: var(--text-sub);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .help-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: -10px;
+            margin-left: 2px;
+            margin-bottom: 4px;
+            font-size: 11px;
+            color: #007AFF;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        /* The Action Button */
+        .btn-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 18px;
+            border-radius: 99px; /* Full Pill */
+            border: none;
+            cursor: pointer;
+            
+            /* The "High Contrast" Look */
+            background: #ffffff; 
+            color: #000000;
+            
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            
+            /* Initial State */
+            transform: scale(1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy spring */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* The "Shine" effect on the button */
+        .btn-main::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.8), 
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.01); /* Subtle grow */
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2); /* Strong Glow */
+        }
+
+        .btn-main:hover::after {
+            left: 100%; /* Shine animation */
+        }
+        
+        .btn-main:active {
+            transform: scale(0.98);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-main:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-icon {
+            margin-right: 10px;
+        }
+
+        /* Status Message */
+        .status-message {
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-top: -10px;
+        }
+
+        .status-message.show {
+            display: flex;
+        }
+
+        .status-message.success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-color);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-message.error {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--error-color);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .status-message-icon {
+            font-size: 14px;
+        }
+
+        /* Utility Footer */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .copyright {
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-sub);
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(255,255,255,0.3);
+            color: white;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>IMDb Connect</h1>
+            <p class="subtitle">Instant IMDb ratings, seamlessly integrated. Stop guessing, start watching.</p>
+        </div>
+
+        <div>
+            <label for="apiKey" class="input-label">OMDb API key</label>
+            <div class="input-container">
+                <input 
+                    type="text" 
+                    id="apiKey" 
+                    placeholder="Paste OMDb API Key"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <span class="label-badge">API KEY</span>
+            </div>
+        </div>
+
+        <a href="http://www.omdbapi.com/apikey.aspx" target="_blank" class="help-link">
+            Get free API key →
+        </a>
+
+        <button id="saveBtn" class="btn-main">
+            Activate Ratings
+        </button>
+
+        <div id="statusMessage" class="status-message">
+            <span class="status-message-icon"></span>
+            <span class="status-message-text"></span>
+        </div>
+
+        <div class="footer">
+            <div class="copyright">
+                <span>© NegativE3</span>
+            </div>
+            <button id="clearCacheBtn" class="btn-secondary">Clear Cache</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

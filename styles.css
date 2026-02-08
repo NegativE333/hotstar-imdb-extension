@@ -1,0 +1,280 @@
+/* Hotstar Rating Badge Styles */
+.hotstar-rating-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #00000090;
+  border-radius: 4px;
+  padding: 4px 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  z-index: 1000;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  border: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hotstar-rating-badge:hover {
+  background: #1a1a1a;
+}
+
+/* IMDb search link badge styles */
+.hotstar-imdb-link {
+  text-decoration: none;
+  cursor: pointer;
+  background: #00000090;
+  border: none;
+  pointer-events: auto;
+  z-index: 1000;
+  /* Inherit absolute positioning from .hotstar-rating-badge */
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.hotstar-imdb-link:hover {
+  background: #1a1a1a;
+}
+
+.hotstar-imdb-link .hotstar-rating-value {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.hotstar-imdb-link .hotstar-rating-star {
+  font-size: 11px;
+  color: #FFD700;
+}
+
+.hotstar-search-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.hotstar-search-icon {
+  width: 12px;
+  height: 12px;
+  color: #e6e4e4;
+  display: block;
+  flex-shrink: 0;
+}
+
+.hotstar-rating-star {
+  font-size: 12px;
+  line-height: 1;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  color: #FFD700;
+}
+
+.hotstar-rating-value {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure the article container is positioned relatively */
+article[role="presentation"] {
+  position: relative !important;
+}
+
+/* Ensure image container can have absolutely positioned children */
+[data-testid="hs-image"] {
+  position: relative !important;
+}
+
+/* Search Hero Rating Styles */
+.hotstar-search-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  width: fit-content;
+  transition: background 0.2s ease;
+}
+
+.hotstar-search-rating:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hotstar-search-rating-star {
+  font-size: 16px;
+  line-height: 1;
+  display: inline-block;
+}
+
+.hotstar-search-rating-value {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.3px;
+}
+
+.hotstar-search-rating-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1;
+  margin-left: 2px;
+}
+
+.hotstar-search-imdb-link {
+  text-decoration: none;
+  cursor: pointer;
+  color: inherit;
+  pointer-events: auto;
+  position: relative;
+  z-index: 100;
+}
+
+.hotstar-search-imdb-link:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hotstar-search-imdb-link .hotstar-search-rating-value {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+}
+
+.hotstar-search-imdb-link .hotstar-search-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.hotstar-search-imdb-link .hotstar-search-icon {
+  width: 14px;
+  height: 14px;
+  color: #e6e4e4;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Masthead Rating Styles */
+.hotstar-masthead-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  margin-bottom: -8px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  width: fit-content;
+  transition: background 0.2s ease;
+}
+
+.hotstar-masthead-rating:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hotstar-masthead-rating-star {
+  font-size: 18px;
+  line-height: 1;
+  display: inline-block;
+  color: #FFD700;
+}
+
+.hotstar-masthead-rating-value {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.3px;
+}
+
+.hotstar-masthead-rating-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1;
+  margin-left: 2px;
+}
+
+.hotstar-masthead-imdb-link {
+  text-decoration: none;
+  cursor: pointer;
+  color: inherit;
+  pointer-events: auto;
+  position: relative;
+  z-index: 100;
+}
+
+.hotstar-masthead-imdb-link:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.hotstar-masthead-imdb-link .hotstar-masthead-rating-value {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+}
+
+.hotstar-masthead-imdb-link .hotstar-search-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.hotstar-masthead-imdb-link .hotstar-search-icon {
+  width: 14px;
+  height: 14px;
+  color: #e6e4e4;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hotstar-rating-badge {
+    top: 6px;
+    right: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  .hotstar-rating-star {
+    font-size: 12px;
+  }
+
+  .hotstar-rating-value {
+    font-size: 11px;
+  }
+
+  .hotstar-imdb-link .hotstar-rating-value {
+    font-size: 10px;
+  }
+
+  .hotstar-imdb-link .hotstar-rating-star {
+    font-size: 11px;
+  }
+}
